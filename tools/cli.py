@@ -18,7 +18,7 @@ def snake(name: str) -> str:
 
 def pascal(name: str) -> str:
     parts = re.split(r"[_\-\s]+", name.strip())
-    return "".join(p.capitalize() for p in parts if p)
+    return "".join(p[:1].upper() + p[1:] for p in parts if p)
 
 def parse_fields(fields_str: str) -> List[Tuple[str, str]]:
     """
