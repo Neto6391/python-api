@@ -121,12 +121,12 @@ def scaffold(
         raise typer.BadParameter("Informe pelo menos um método em --methods.")
 
     fields_list = parse_fields(fields)
-    print(f"DEBUG: resource_snake={resource_snake}, fields_list={fields_list}, component={component}")
+    # Debug output disabled
 
     # --- Domain (Model) ---
     if component in ["model", "full"]:
         domain_base = APP_ROOT / "app" / "domain" / resource_snake
-        print(f"DEBUG: domain_base={domain_base}")
+        # Debug output disabled
         entities_dir = domain_base / "entities"
         ports_dir = domain_base / "ports"
         entities_dir.mkdir(parents=True, exist_ok=True)
