@@ -34,6 +34,8 @@ def parse_fields(fields_str: str) -> List[Tuple[str, str]]:
             raise typer.BadParameter(f"Campo inválido: '{chunk}'. Formato esperado: nome:tipo")
         name, typ = chunk.split(":", 1)
         name = snake(name.strip())
+        if not name:
+            raise typer.BadParameter(f"Campo inválido: '{chunk}'. Formato esperado: nome:tipo")
         typ = typ.strip()
         if typ not in {"str", "int", "float", "bool"}:
             raise typer.BadParameter(f"Tipo inválido '{typ}' para '{name}'. Use: str, int, float, bool")
