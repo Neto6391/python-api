@@ -13,6 +13,7 @@ app = typer.Typer(help="CLI para gerar endpoints, controllers, entidades e DI au
 
 def snake(name: str) -> str:
     s = re.sub(r"[\s\-]+", "_", name.strip())
+    s = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", s)
     s = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s).lower()
     return s
 
