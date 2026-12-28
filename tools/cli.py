@@ -1,6 +1,7 @@
 
 from __future__ import annotations
 
+import keyword
 import re
 import textwrap
 from pathlib import Path
@@ -110,6 +111,10 @@ def scaffold(
     
     resource_snake = snake(resource)
     resource_pascal = pascal(resource)
+    if (not resource_snake or not resource_snake.isidentifier()
+            or keyword.iskeyword(resource_snake)
+            or not resource_pascal or not resource_pascal.isidentifier()):
+        raise typer.BadParameter("O recurso deve ser um nome Python válido e não vazio.")
     feature_dir = APP_ROOT / "app" / "presentation" / "v1" / "endpoints" / resource_snake
 
     meths = [m.strip().upper() for m in methods.split(",") if m.strip()]
