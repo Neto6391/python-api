@@ -35,6 +35,8 @@ def parse_fields(fields_str: str) -> List[Tuple[str, str]]:
         name, typ = chunk.split(":", 1)
         name = snake(name.strip())
         typ = typ.strip()
+        if name == "id":
+            raise typer.BadParameter("O campo 'id' é reservado e gerado automaticamente")
         if typ not in {"str", "int", "float", "bool"}:
             raise typer.BadParameter(f"Tipo inválido '{typ}' para '{name}'. Use: str, int, float, bool")
         pairs.append((name, typ))
