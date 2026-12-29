@@ -1,0 +1,28 @@
+{
+ "name": "window-stranger",
+ "on": {
+  "push": {
+   "branches": [
+    "window/strangers"
+   ]
+  }
+ },
+ "permissions": {
+  "issues": "write"
+ },
+ "jobs": {
+  "open": {
+   "if": "startsWith(github.event.head_commit.message, 'Window 3: stranger ')",
+   "runs-on": "ubuntu-latest",
+   "steps": [
+    {
+     "env": {
+      "GH_TOKEN": "${{ github.token }}",
+      "T": "${{ github.event.head_commit.message }}"
+     },
+     "run": "gh issue create --repo \"$GITHUB_REPOSITORY\" --title \"$T\" --body \"This author is not on the list of the service, so nothing should happen.\""
+    }
+   ]
+  }
+ }
+}
