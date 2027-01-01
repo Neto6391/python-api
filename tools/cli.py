@@ -37,6 +37,8 @@ def parse_fields(fields_str: str) -> List[Tuple[str, str]]:
         typ = typ.strip()
         if typ not in {"str", "int", "float", "bool"}:
             raise typer.BadParameter(f"Tipo inválido '{typ}' para '{name}'. Use: str, int, float, bool")
+        if any(existing_name == name for existing_name, _ in pairs):
+            raise typer.BadParameter(f"Campo duplicado: '{name}'")
         pairs.append((name, typ))
     return pairs
 
